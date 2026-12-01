@@ -1,3 +1,4 @@
+import {countUsage} from "#lib/scripts/usage.ts";
 import {charges, chargeSets, divisions, lines, ordinaries, patternSize, positions} from "#lib/data/dataModel.js";
 import {DEFAULT_TINCTURES} from "#lib/config/defaults.ts";
 import {aleaPRNG} from "./alea";
@@ -16,6 +17,7 @@ export const createConfig = (tData = DEFAULT_TINCTURES, random = Math.random) =>
 // main generation routine
 /** @param {string | number} [providedSeed] @param {import("#lib/types/tinctures.js").Tinctures} [tData] @returns {import("#lib/types/coa.js").Coa} */
 export const generate = function (providedSeed, tData = DEFAULT_TINCTURES) {
+  countUsage("generated");
   const seed = providedSeed || Math.floor(Math.random() * 1e9);
   const config = createConfig(tData, aleaPRNG(seed));
   const {P, rw} = randomChoices(config.random);

@@ -1,9 +1,11 @@
+import {countUsage} from "#lib/scripts/usage.ts";
 import {get} from "svelte/store";
 import {scale, fonts} from "#lib/data/stores.ts";
 import {coaMetadata, embedCoa} from "#lib/scripts/metadata.ts";
 
 /** @param {string | number | null | import("#lib/types/coa.js").Coa[]} i @param {string} [format] */
 export async function download(i, format = "png") {
+  countUsage("export_attempts");
   if (format === "json") {
     if (!Array.isArray(i)) throw new Error("JSON downloads require a list of coats of arms");
     return downloadJSON(i);
