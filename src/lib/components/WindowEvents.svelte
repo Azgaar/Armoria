@@ -10,7 +10,7 @@
 
   // Restore the previous handler when the page unmounts.
   onMount(() => {
-    if (location.host !== "armoria.vercel.app" || navigator.userAgent.includes("Electron")) return;
+    if (location.host !== "armoria.azgaarsfmg.com" || navigator.userAgent.includes("Electron")) return;
     const previous = window.onbeforeunload;
     const confirmLeave = () => "Are you sure you want to navigate away?";
     window.onbeforeunload = confirmLeave;

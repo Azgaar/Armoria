@@ -84,7 +84,7 @@ test("Copy edit link preserves query separators, literal percent escapes, and Un
 
 test("Copy API link carries the same COA as the address bar with no injected parameters", async () => {
   const url = new URL(await copy("Copy API link"));
-  assert.equal(url.origin, "https://armoria.vercel.app");
+  assert.equal(url.origin, "https://armoria.azgaarsfmg.com");
   assert.equal(url.pathname, "/api");
   assert.equal(url.searchParams.get("size"), "500");
   assert.equal(url.searchParams.get("format"), "png");

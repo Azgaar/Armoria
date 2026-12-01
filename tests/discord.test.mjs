@@ -10,7 +10,7 @@ const command = seed => ({type: 2, data: {name: "armoria", type: 1, options: [{n
 
 function signedRequest(payload, timestamp = String(Math.floor(Date.now() / 1000))) {
   const body = typeof payload === "string" ? payload : JSON.stringify(payload);
-  return new Request("https://armoria.vercel.app/discord", {
+  return new Request("https://armoria.azgaarsfmg.com/discord", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -61,7 +61,7 @@ test("command immediately returns an encoded public Vercel API link without fetc
   const body = await response.json();
   assert.equal(body.type, 4);
   const url = new URL(body.data.content);
-  assert.equal(url.origin, "https://armoria.vercel.app");
+  assert.equal(url.origin, "https://armoria.azgaarsfmg.com");
   assert.equal(url.pathname, "/api");
   assert.equal(url.searchParams.get("format"), "png");
   assert.equal(url.searchParams.get("size"), "400");

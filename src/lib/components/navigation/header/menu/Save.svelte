@@ -47,7 +47,7 @@
   }
 
   function copyApiLink() {
-    const url = new URL("https://armoria.vercel.app/api");
+    const url = new URL("https://armoria.azgaarsfmg.com/api");
     url.searchParams.set("size", "500");
     url.searchParams.set("format", "png");
     url.searchParams.set("coa", coaString());

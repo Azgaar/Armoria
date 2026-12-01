@@ -2,7 +2,7 @@
 
 Armoria is a procedural heraldry generator and editor by Azgaar. It's both a serverless GUI tool and server-side API. It is also used as a part of the [Fantasy Map Generator](https://github.com/Azgaar/Fantasy-Map-Generator) project.
 
-The GUI is available on [Vercel](https://armoria.vercel.app/). Join our [Reddit community](https://www.reddit.com/r/FantasyMapGenerator) and [Discord server](https://discordapp.com/invite/X7E84HU) to share your creations, discuss the tool, suggest ideas and get the most recent updates.
+The GUI is available at [armoria.azgaarsfmg.com](https://armoria.azgaarsfmg.com/). Join our [Reddit community](https://www.reddit.com/r/FantasyMapGenerator) and [Discord server](https://discordapp.com/invite/X7E84HU) to share your creations, discuss the tool, suggest ideas and get the most recent updates.
 
 You can support the project on [Patreon](https://www.patreon.com/azgaar).
 
@@ -69,7 +69,7 @@ The second #237 step upgrades SvelteKit to 3.1.1 and adapter-vercel to 7.0.2. Co
 
 ### Branches, deployment and validation
 
-The combined editor, image/claims API and Discord endpoint are served at https://armoria.vercel.app. This branch prepares the SvelteKit application's transition into the existing default branch, `master`; it does not rename that branch to `main`. Follow the [cutover checklist](docs/deployment/master-cutover.md) to coordinate the merge and Vercel's production branch/domain configuration. The old migration PR #188 was closed without merging.
+The combined editor, image/claims API and Discord endpoint are served at https://armoria.azgaarsfmg.com. This branch prepares the SvelteKit application's transition into the existing default branch, `master`; it does not rename that branch to `main`. Follow the [cutover checklist](docs/deployment/master-cutover.md) to coordinate the merge and Vercel's production branch/domain configuration. The old migration PR #188 was closed without merging.
 
 The Rollup-to-Pages deployment workflow is removed. Existing `gh-pages` output remains available at https://azgaar.github.io/Armoria/ during the transition; this merge neither overwrites it nor redirects old links. Browser-local resources belong to the old origin, and older FMG sessions expect that origin for return messages. New project and FMG links should use Vercel; retire the old site only after handling these compatibility needs.
 
@@ -216,14 +216,14 @@ Claim mutations use `POST /api/claims/{name}` to create/update a claim and `DELE
 
 ```js
 // Create a protected claim, or update it using its existing password.
-await fetch("https://armoria.vercel.app/api/claims/example", {
+await fetch("https://armoria.azgaarsfmg.com/api/claims/example", {
   method: "POST",
   headers: {"Content-Type": "application/json"},
   body: JSON.stringify({coa: {t1: "or"}, key: claimPassword})
 });
 
 // Release the claim.
-await fetch("https://armoria.vercel.app/api/claims/example", {
+await fetch("https://armoria.azgaarsfmg.com/api/claims/example", {
   method: "DELETE",
   headers: {"Content-Type": "application/json"},
   body: JSON.stringify({key: claimPassword})
@@ -256,13 +256,13 @@ While Armoria is focused on coat of arms generation and UI simplicity, there are
 
 ## Discord command
 
-`/armoria seed:barrulus` replies with `https://armoria.vercel.app/api?format=png&size=400&seed=barrulus`.
+`/armoria seed:barrulus` replies with `https://armoria.azgaarsfmg.com/api?format=png&size=400&seed=barrulus`.
 Vercel deploys `/discord` as a separate function, without the image renderer or MongoDB dependencies. The endpoint verifies Discord's signed HTTP interactions and returns the link immediately. It does not fetch the image or connect to MongoDB; Discord loads the image separately. The existing frontend, image API and Atlas database stay in place.
 
 Use the existing Discord application if access is available, or create one in the [Discord Developer Portal](https://discord.com/developers/applications):
 
-1. Set `DISCORD_PUBLIC_KEY` in the Vercel project's environment variables, using the application's **Public Key** from **General Information**, and redeploy. An optional `ARMORIA_API_URL` overrides the default `https://armoria.vercel.app/api`.
-2. Set the application's **Interactions Endpoint URL** to `https://armoria.vercel.app/discord`. Discord verifies it by sending a signed PING. Receiving interactions over HTTP replaces Gateway interaction delivery for that application, so check any other commands before reusing an application.
+1. Set `DISCORD_PUBLIC_KEY` in the Vercel project's environment variables, using the application's **Public Key** from **General Information**, and redeploy. An optional `ARMORIA_API_URL` overrides the default `https://armoria.azgaarsfmg.com/api`.
+2. Set the application's **Interactions Endpoint URL** to `https://armoria.azgaarsfmg.com/discord`. Discord verifies it by sending a signed PING. Receiving interactions over HTTP replaces Gateway interaction delivery for that application, so check any other commands before reusing an application.
 3. Add `DISCORD_APPLICATION_ID` and `DISCORD_BOT_TOKEN` to your local `.env` (the variables are listed in `.env.example`). Keep the app's existing MongoDB variables. The bot token is used only for registration and is not needed on Vercel.
 4. With Node 24, run `npm run discord:register`. It creates or updates only `/armoria` and leaves other commands registered. Set `DISCORD_GUILD_ID` for a test-server command, or omit it for a global command. Remove a guild test command when finished so it does not shadow the global one.
 5. Open the installation URL printed by the script using an account allowed to add applications to the server, then invoke `/armoria`. The `applications.commands` scope is sufficient; no persistent bot process or message-content intent is needed.
