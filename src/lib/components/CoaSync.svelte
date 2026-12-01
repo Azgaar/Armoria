@@ -7,6 +7,7 @@
   import {resolveCoa} from "#lib/scripts/coa.ts";
   import {onDestroy, untrack} from "svelte";
   import {afterNavigate, goto} from "$app/navigation";
+  import {countUsage} from "#lib/scripts/usage.ts";
   import {page} from "$app/state";
 
   const parameters = new URLSearchParams(location.search);
@@ -49,9 +50,11 @@
       url.searchParams.delete("coa");
       url.searchParams.delete("seed");
     }
+    if (url.href === location.href) return;
+    countUsage("url_updates");
     // The URL is copied from location.href; only its query changes, so it already includes the base path.
     // eslint-disable-next-line svelte/no-navigation-without-resolve
-    if (url.href !== location.href) void goto(url, {shallow: true, replaceState: true, state: page.state});
+    void goto(url, {shallow: true, replaceState: true, state: page.state});
   }
 
   function scheduleSend(coa: string | null) {
@@ -74,6 +77,7 @@
     // Asset/font export can finish after newer edits, undo or the map closing.
     if (version !== revision || !window.opener || window.opener.closed) return;
     window.opener.postMessage({type: "armoria:coa", version: 1, session, coa: JSON.parse(coa), svg}, returnOrigin);
+    countUsage("fmg_syncs");
     sent = coa;
   }
 </script>
