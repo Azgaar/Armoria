@@ -13,7 +13,7 @@ const reply = (content: string, ephemeral = false) =>
   });
 
 /** Handle Discord's HTTP interactions without fetching an image or opening a database connection. */
-export async function handleDiscord(request: Request, publicKey?: string, apiUrl = "https://armoria.vercel.app/api") {
+export async function handleDiscord(request: Request, publicKey?: string, apiUrl = "https://armoria.azgaarsfmg.com/api") {
   if (request.method !== "POST") {
     const response = json(405, {error: "POST required"});
     response.headers.set("Allow", "POST");

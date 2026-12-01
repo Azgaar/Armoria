@@ -75,7 +75,7 @@ function fonts(raw: string): defaults.Fonts {
       continue;
     }
     try {
-      const url = new URL(font.url, "https://armoria.vercel.app/");
+      const url = new URL(font.url, "https://armoria.azgaarsfmg.com/");
       if (!["https:", "http:"].includes(url.protocol)) throw new Error();
       result[name] = {url: font.url};
     } catch {
